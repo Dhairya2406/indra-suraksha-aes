@@ -43,8 +43,7 @@ module aes_fsm (
                 SHIFT_ROWS:  fsm_state <= (round_counter == 4'd10) ?
                                            ADD_RND_KEY : MIX_COLS;
                 MIX_COLS:    fsm_state <= ADD_RND_KEY;
-                ADD_RND_KEY: fsm_state <= (round_counter == 4'd11) ?
-                                           DONE_STATE : SUB_BYTES;
+                ADD_RND_KEY: fsm_state <= (round_counter==4'd10) ? DONE_STATE : SUB_BYTES;
                 DONE_STATE:  fsm_state <= UART_TX;
                 UART_TX:     fsm_state <= IDLE;
                 default:     fsm_state <= IDLE;
@@ -68,8 +67,8 @@ module aes_fsm (
 
         case (fsm_state)
             IDLE:        begin busy = 1'b0;              end
-            LOAD:        begin busy = 1'b1; load_en        = 1'b1; end
-            KEY_EXP:     begin busy = 1'b1; key_exp_start  = 1'b1; end
+           LOAD:    begin busy = 1'b1; load_en = 1'b1; key_exp_start = 1'b1; end
+KEY_EXP: begin busy = 1'b1;                                        end
             INIT_XOR:    begin busy = 1'b1; init_xor_en    = 1'b1; end
             SUB_BYTES:   begin busy = 1'b1; sub_bytes_en   = 1'b1; end
             SHIFT_ROWS:  begin busy = 1'b1; shift_rows_en  = 1'b1; end
