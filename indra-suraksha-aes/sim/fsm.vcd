@@ -1,0 +1,580 @@
+$date
+	Thu Sep 10 12:35:20 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_aes_fsm $end
+$var wire 1 ! uart_start $end
+$var wire 1 " sub_bytes_en $end
+$var wire 1 # shift_rows_en $end
+$var wire 1 $ mix_cols_en $end
+$var wire 1 % load_en $end
+$var wire 1 & key_exp_start $end
+$var wire 1 ' init_xor_en $end
+$var wire 4 ( fsm_state [3:0] $end
+$var wire 1 ) done $end
+$var wire 1 * busy $end
+$var wire 1 + add_rnd_key_en $end
+$var reg 1 , clk $end
+$var reg 1 - key_exp_done $end
+$var reg 4 . round_counter [3:0] $end
+$var reg 1 / rst $end
+$var reg 1 0 start $end
+$var integer 32 1 i [31:0] $end
+$scope function state_name $end
+$var reg 4 2 s [3:0] $end
+$upscope $end
+$scope module uut $end
+$var wire 1 , clk $end
+$var wire 1 - key_exp_done $end
+$var wire 4 3 round_counter [3:0] $end
+$var wire 1 / rst $end
+$var wire 1 0 start $end
+$var parameter 4 4 ADD_RND_KEY $end
+$var parameter 4 5 DONE_STATE $end
+$var parameter 4 6 IDLE $end
+$var parameter 4 7 INIT_XOR $end
+$var parameter 4 8 KEY_EXP $end
+$var parameter 4 9 LOAD $end
+$var parameter 4 : MIX_COLS $end
+$var parameter 4 ; SHIFT_ROWS $end
+$var parameter 4 < SUB_BYTES $end
+$var parameter 4 = UART_TX $end
+$var reg 1 + add_rnd_key_en $end
+$var reg 1 * busy $end
+$var reg 1 ) done $end
+$var reg 4 > fsm_state [3:0] $end
+$var reg 1 ' init_xor_en $end
+$var reg 1 & key_exp_start $end
+$var reg 1 % load_en $end
+$var reg 1 $ mix_cols_en $end
+$var reg 1 # shift_rows_en $end
+$var reg 1 " sub_bytes_en $end
+$var reg 1 ! uart_start $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1001 =
+b100 <
+b101 ;
+b110 :
+b1 9
+b10 8
+b11 7
+b0 6
+b1000 5
+b111 4
+$end
+#0
+$dumpvars
+bx >
+b0 3
+bx 2
+bx 1
+00
+1/
+b0 .
+0-
+0,
+x+
+x*
+x)
+bx (
+x'
+x&
+x%
+x$
+x#
+x"
+x!
+$end
+#5
+0!
+0*
+0)
+0+
+0$
+0#
+0"
+0'
+0&
+0%
+b0 (
+b0 >
+1,
+#6
+0/
+#10
+0,
+#15
+1,
+#16
+10
+b0 2
+#20
+0,
+#25
+1%
+1*
+b1 (
+b1 >
+1,
+#26
+b1 2
+00
+#30
+0,
+#35
+1&
+1*
+0%
+b10 (
+b10 >
+1,
+#40
+0,
+#45
+1,
+#50
+0,
+#55
+1,
+#56
+1-
+#60
+0,
+#65
+1'
+1*
+0&
+b11 (
+b11 >
+1,
+#66
+b1 .
+b1 3
+b1 1
+0-
+#70
+0,
+#75
+1"
+1*
+0'
+b100 (
+b100 >
+1,
+#80
+0,
+#85
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#90
+0,
+#95
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#100
+0,
+#105
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#106
+b10 .
+b10 3
+b10 1
+#110
+0,
+#115
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#120
+0,
+#125
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#130
+0,
+#135
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#140
+0,
+#145
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#146
+b11 .
+b11 3
+b11 1
+#150
+0,
+#155
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#160
+0,
+#165
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#170
+0,
+#175
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#180
+0,
+#185
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#186
+b100 .
+b100 3
+b100 1
+#190
+0,
+#195
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#200
+0,
+#205
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#210
+0,
+#215
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#220
+0,
+#225
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#226
+b101 .
+b101 3
+b101 1
+#230
+0,
+#235
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#240
+0,
+#245
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#250
+0,
+#255
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#260
+0,
+#265
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#266
+b110 .
+b110 3
+b110 1
+#270
+0,
+#275
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#280
+0,
+#285
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#290
+0,
+#295
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#300
+0,
+#305
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#306
+b111 .
+b111 3
+b111 1
+#310
+0,
+#315
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#320
+0,
+#325
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#330
+0,
+#335
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#340
+0,
+#345
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#346
+b1000 .
+b1000 3
+b1000 1
+#350
+0,
+#355
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#360
+0,
+#365
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#370
+0,
+#375
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#380
+0,
+#385
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#386
+b1001 .
+b1001 3
+b1001 1
+#390
+0,
+#395
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#400
+0,
+#405
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#410
+0,
+#415
+1$
+1*
+0#
+b110 (
+b110 >
+1,
+#420
+0,
+#425
+1+
+1*
+0$
+b111 (
+b111 >
+1,
+#426
+b1010 .
+b1010 3
+b1010 1
+#430
+0,
+#435
+1"
+1*
+0+
+b100 (
+b100 >
+1,
+#440
+0,
+#445
+1#
+1*
+0"
+b101 (
+b101 >
+1,
+#450
+0,
+#455
+1+
+1*
+0#
+b111 (
+b111 >
+1,
+#456
+b1011 .
+b1011 3
+#460
+0,
+#465
+1)
+0*
+0+
+b1000 (
+b1000 >
+1,
+#470
+0,
+#475
+1!
+1*
+0)
+b1001 (
+b1001 >
+1,
+#480
+0,
+#485
+0!
+0*
+b0 (
+b0 >
+1,
+#486
