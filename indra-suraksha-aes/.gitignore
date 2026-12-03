@@ -1,0 +1,4 @@
+sim/aes_sim
+sim/key_exp_sim
+*.vcd
+*.out
