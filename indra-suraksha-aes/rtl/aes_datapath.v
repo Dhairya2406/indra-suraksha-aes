@@ -13,7 +13,7 @@ module aes_datapath (
 );
     reg [127:0] state;
 
-    wire [127:0] round_keys [0:10];
+    wire [1407:0] round_keys;
     wire [127:0] sub_out, shift_out, mix_out, ark_out;
 
     key_expansion u_kexp (
@@ -31,7 +31,7 @@ module aes_datapath (
     // Final round: skip MixColumns, use shift_out directly
     addroundkey u_ark (
         .state_in((round_counter != 4'd10) ? mix_out : shift_out),
-        .round_key(round_keys[round_counter]),
+        .round_key(round_keys[round_counter*128 +: 128]),
         .state_out(ark_out)
     );
 
@@ -41,7 +41,7 @@ module aes_datapath (
         else if (load_en)
             state <= plaintext;
         else if (init_xor_en)
-            state <= plaintext ^ round_keys[0];
+            state <= plaintext ^ round_keys[0 +: 128];
         else if (add_rnd_key_en)
             state <= ark_out;
     end

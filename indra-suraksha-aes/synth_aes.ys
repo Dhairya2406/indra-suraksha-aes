@@ -1,0 +1,22 @@
+read_verilog rtl/xtime.v
+read_verilog sbox.v
+read_verilog subbytes.v
+read_verilog shiftrows.v
+read_verilog rtl/mix_single_col.v
+read_verilog rtl/mixcolumns.v
+read_verilog addroundkey.v
+read_verilog rtl/key_expansion.v
+read_verilog rtl/uart_tx.v
+read_verilog rtl/aes_datapath.v
+read_verilog rtl/aes_fsm.v
+read_verilog rtl/aes128_engine.v
+hierarchy -check -top aes128_engine
+proc
+flatten
+opt -full
+synth -top aes128_engine
+dfflibmap -liberty sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty sky130_fd_sc_hd__tt_025C_1v80.lib
+opt_clean -purge
+stat -liberty sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr output/aes128_engine_netlist.v

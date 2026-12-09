@@ -1,7 +1,7 @@
 module key_expansion (
     input              clk, rst, start,
     input      [127:0] key,
-    output reg [127:0] round_keys [0:10],
+    output reg [1407:0] round_keys,
     output reg         done
 );
     reg  [7:0] sb_in;
@@ -112,7 +112,7 @@ module key_expansion (
 
     always @(*) begin
         for (i = 0; i <= 10; i = i+1)
-            round_keys[i] = {w[4*i], w[4*i+1], w[4*i+2], w[4*i+3]};
+            round_keys[i*128 +: 128] = {w[4*i], w[4*i+1], w[4*i+2], w[4*i+3]};
     end
 
 endmodule
